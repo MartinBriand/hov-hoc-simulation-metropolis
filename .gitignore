@@ -1,6 +1,6 @@
 data/
 output/
 pymetropolis/output-*/
-eqasim/output/
+eqasim/output-*/
 docs/**/*.pdf
 python/__pycache__/
