@@ -1,10 +1,10 @@
 # All paths are considered relative from the parent folder of this file
 
-# TODO remove carpooling for the moment
+# TODO what to do with the other files that Lucas sent me.
 
 random_seed = 123454321
 
-main_directory = "../output/nice/"
+main_directory = "../data/output_pymetropolis/nice/"
 crs = "EPSG:2154"
 osm_file = "../data/osm/provence-alpes-cote-d-azur-261111.osm.pbf"
 
@@ -29,144 +29,21 @@ routing_algorithm = "Best"
 spillback = true
 max_pending_duration = 30 # max time waiting before entering a link.
 
-
-# Synthetic population and demand parameters.
-[synthetic_population]
-eqasim_output = #TODO
-fraction = 1.0 # this is the ratio of the synthetic population being simulated. If the synthetic population is already a downscaling of the real population, thenthe overall ration must be lower.
-
-[departure_time]
-[departure_time.linear_schedule]
-# TODO are they part of the synthetic population.
-
-[departure_time_choice]
-model = "ContinuousLogit"
-mu = # TODO
-
-[fuel]
-consumption_factor = 0.065 # 6,5 L / 100km
-price = 1.9 # € / L
-shared_with_passengers = true # If true, price is split between all persons in the car; otherwise, only the driver pays.
-
-[mode_availability]
-no_solo_modes_for_joint_tours = true
-
-[mode_availability.bicycle]
-# no max distance
-requires_bicycle = false
-
-[mode_availability.car_driver]
-min_age = 18
-requires_car = true
-requires_driving_license = true
-
-[mode_availability.car_passenger]
-requires_car = false
-
-[mode_choice]
-model = "Logit" # put a multinomial logit
-modes = ["car_driver", "car_passenger", "public_transit", "bicycle", "walking"]
-
-[mode_choice_estimation]
-reference_mode = "car_driver"
-
-[modes]
-[modes.bicyle]
-snap_speed = 12
-speed = 15
-
-[modes.bicyle.distance]
-type = "pedestrian"
-with_snap = true
-
-[modes.walking]
-speed = 4.5
-[modes.walking.distance]
-with_snap = true
-type = "pedestrian"
-
-[vehicle_types]
-[vehicle_types.car]
-headway = 9
-pce = 1
-ridesharing_passenger_count = 1.2
-
-# [vehicle_types.truck] No truck
-
-
 # Location of simulation
 [simulation_area]
 osm_admin_level = 6
 osm_name = ["Alpes-Maritimes"]
-simulation_area.buffer = 15000
+buffer = 15000
 
-[osm_road_import]
-highways = [
-  "motorway",
-  "motorway_link",
-  "trunk",
-  "trunk_link",
-  "primary",
-  "primary_link",
-  "secondary",
-  "secondary_link",
-  "tertiary",
-  "tertiary_link",
-  "living_street",
-  "unclassified",
-  "residential",
-  "living_street",
-]
+[zones]
+france = true # to import default zoning from IGN for post-analysis
 
-
-[road_network]
-ensure_connected = true
-# ensure_primary_connected = true # Everything is primary in our simulation (note that primary in pymetropolis != primary in osm). In case of computing power problems, we can change that.
-forbidden_types = [
-    "motorway",
-    "motorway_link",
-    "trunk",
-    "trunk_link",
-]
-
-[road_network.default_lanes]
-[road_network.default_lanes.urban]
-motorway = 2
-road = 1
-[road_network.default_lanes.rural]
-motorway = 2
-road = 1
-
-[road_network.default_speed_limit]
-[road_network.default_speed_limit.urban]
-motorway = 110
-road = 50
-[road_network.default_speed_limit.rural]
-motorway = 110
-road = 80
-
-
-[osm_pedestrian_import] # this includes bikes
-highways = [
-  "tertiary",
-  "tertiary_link",
-  "living_street",
-  "unclassified",
-  "residential",
-  "living_street",
-  "road",
-  "pedestrian", # can be of type area instead of linestring
-  "track",
-  "footway", # can be of type area instead of linestring
- # "steps", # Not adequate for bikes and people with moving disabilities
-  "path",
-  "cycleway" # Not fantastic for pedestrian but still ok
-]
-
-[pedestrian_network]
-ensure_connected = false # Decided not because of the many islands of cities --> check what the islands are like before changing TODO
-output_path = false
-
+[survey]
+od_method = "distance_matching"
+max_od_distance_error = 200
+nb_od_pair_draws = 100
+[survey.nemobi]
+path = "data/emc2/emc2-2023-nice.zip"
 
 [osm_urban_areas] # to classify road edges as urban or not (has consequence on guessing unknown speed limits)
 urban_landuse = [
@@ -183,18 +60,379 @@ urban_landuse = [
 ]
 buffer = 50
 
+[osm_road_import]
+highways = [
+  "motorway",
+  "motorway_link",
+  "trunk",
+  "trunk_link",
+  "primary",
+  "primary_link",
+  "secondary",
+  "secondary_link",
+  "tertiary",
+  "tertiary_link",
+  "living_street",
+  "unclassified",
+  "residential",
+]
+simulation_area_filter = true
+simulation_area_buffer = 8000
+# If `true`, the edges are re-endexed after the postprocessing so that final index ranges from 1 to n.
+reindex = false
 
-[plots]
-# please don’t add the latex keyword, or i will have to run in toolbox, which i don’t want to.
-format = "png"
+[road_network]
+# minimum number of lanes allowed on edges.
+min_lanes = 0.5
+# minimum speed limit on edges (in km/h)
+min_speed_limit = 10
+# min edges of edges (in m)
+min_length = 1
+
+# We do not remove duplicates because handled by adding dummy nodes by Pymetropolis
+remove_duplicates = false
 
 
+ensure_connected = true
+# secondary_types remains null here because everything is primary in our simulation
+# secondary_types = []
+# ensure_primary_connected = true # Everything is primary in our simulation (note that primary in pymetropolis != primary in osm). In case of computing power problems, we can change that.
 
-# what are calibration parameters ? TODO
+# Edges whose nodes cannot be used as origin / destination.
+forbidden_types = [
+    "motorway",
+    "motorway_link",
+    "trunk",
+    "trunk_link",
+]
+
+penalty_coefficients_file = "../versionned_data/penalty_coefficients.parquet"
+min_effective_speed = 5.0
+max_effective_speed = 135.0
+
+# Default speed limit per roadtype, in km/h, in rural areas.
+[road_network.default_speed_limit.rural]
+motorway = 130
+trunk = 110
+primary = 80
+secondary = 80
+tertiary = 70
+motorway_link = 70
+trunk_link = 50
+primary_link = 50
+secondary_link = 50
+tertiary_link = 50
+living_street = 30 # I wrote 30 instead of 20 as it sounds more realistic from my perspective.
+unclassified = 50
+residential = 50
+
+# Default speed limit per roadtype, in km/h, in urban areas.
+[road_network.default_speed_limit.urban]
+motorway = 130
+trunk = 90
+primary = 50
+secondary = 50
+tertiary = 30
+motorway_link = 50
+trunk_link = 50
+primary_link = 50
+secondary_link = 50
+tertiary_link = 30
+living_street = 20 # Here I agree.
+unclassified = 30
+residential = 30
+
+# Default number of lanes per roadtype.
+[road_network.default_lanes]
+motorway = 3
+trunk = 2
+primary = 1
+secondary = 1
+tertiary = 1
+motorway_link = 1
+trunk_link = 1
+primary_link = 1
+secondary_link = 1
+tertiary_link = 1
+living_street = 1
+unclassified = 1
+residential = 1
+
+[road_network.capacities] # Capacities per lane I guess? # TODO
+motorway = 2000.0
+trunk = 2000.0
+motorway_link = 1500.0
+trunk_link = 1500.0
+primary = 1500.0
+primary_link = 1500.0
+secondary = 800.0
+secondary_link = 800.0
+tertiary = 600.0 # Are you sure that this is not too small? TODO
+tertiary_link = 600.0
+unclassified = 600.0
+residential = 600.0
+living_street = 300.0
+# The figures below look better to me TODO
+# motorway = 2000.0
+# trunk = 2000.0
+# primary = 1800.0
+# secondary = 1500.0
+# tertiary = 1200.0
+# motorway_link = 1800.0
+# trunk_link = 1800.0
+# primary_link = 1800.0
+# secondary_link = 1500.0
+# tertiary_link = 1200.0
+# living_street = 900.0
+# unclassified = 1200.0
+# residential = 1200.0
+
+[road_network.capacity_multipliers]
+traffic_signals = 0.5
+roundabout = 0.75
+
+# I just don’t get it # TODO
+[road_network.free_flow_calibration.variables]
+[road_network.free_flow_calibration.variables.lanes]
+type = "intervals"
+cuts = [1, 2, 3]  # 1 lane, 2 lanes, 3 lanes, 3+ lanes
+
+[road_network.free_flow_calibration.variables.speed_limit]
+type = "intervals"
+cuts = [30, 50, 70, 80, 90, 110]
+
+[road_network.free_flow_calibration.variables.edge_type]
+type = "categories"
+[road_network.free_flow_calibration.variables.edge_type.map]
+motorway = "motorway"
+motorway_link = "motorway_link"
+trunk = "trunk"
+trunk_link = "trunk_link"
+primary = "primary"
+primary_link = "primary_link"
+secondary = "secondary"
+secondary_link = "secondary"
+tertiary = "tertiary"
+tertiary_link = "tertiary"
+living_street = "living_street"
+residential = "residential"
+unclassified = "unclassified"
+
+
+# How is it possible in Clermont-Ferrand to have very structural roads for bikes and pedestrians?
+[osm_pedestrian_import] # this includes bikes
+highways = [
+  "tertiary",
+  "tertiary_link",
+  "living_street",
+  "unclassified",
+  "residential",
+  "road",
+  "pedestrian", # can be of type area instead of linestring
+  "track",
+  "footway", # can be of type area instead of linestring
+ # "steps", # Not adequate for bikes and people with moving disabilities
+  "path",
+  "cycleway" # Not fantastic for pedestrian but still ok
+]
+
+simulation_area_filter = true
+simulation_area_buffer = 8000
+reindex = false
+
+[pedestrian_network]
+remove_duplicates = true
+ensure_connected = false # Decided not because of the many islands of cities --> check what the islands are like before changing TODO
+forbidden_types = ["track"]
+
+[pedestrian_routing]
+output_path = true
+
+[fuel]
+consumption_factor = 0.065 # 6,5 L / 100km
+price = 1.9 # € / L
+shared_with_passengers = true # If true, price is split between all persons in the car; otherwise, only the driver pays.
+
+[vehicle_types]
+[vehicle_types.car]
+headway = 8.0
+
+
+# Synthetic population and demand parameters.
+[synthetic_population]
+eqasim_output = "data/eqasim-nice/output/"
+fraction = 1.0 # this is the ratio of the synthetic population being simulated. If the synthetic population is already a downscaling of the real population, then the overall ratio must be lower.
+
+
+[mode_choice]
+modes = [
+    "car_driver",
+    "car_passenger",
+    "public_transit",
+    "bicycle",
+    "walking"
+]
+model = "Logit" # put a multinomial logit
+
+[modes]
+
+[modes.walking]
+speed = 4.5
+snap_speed = 4.0
+[modes.walking.distance]
+with_snap = true
+type = "pedestrian"
+
+[modes.bicyle]
+snap_speed = 12.0
+speed = 15.0
+[modes.bicyle.distance]
+type = "pedestrian"
+with_snap = true
 
 [gtfs]
 date = 2026-12-08
-files = "../data/gtfs/merge_output/nice_area.zip"
+files = ["../data/gtfs/merge_output/nice_area.zip"]
 
-[zones]
-france = true # to import default zoning from IGN for post-analysis
+[opentripplanner]
+url = "http://127.0.0.1:8080/otp/gtfs/v1" # how is it possible to have 0.0.0.0 as in clermont-ferrand? TODO
+time_type = "tstar"
+
+# [tomtom_requests] TODO, don’t get the utility?
+# date = 2027-03-15
+# departure_time = 03:00:00
+# nb_routes = 400
+# nb_waypoints = 148
+# nb_batches = 5
+# excluded_edge_types = ["motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"]
+# api_key = "env:TOMTOM_API_KEY"
+
+# [calibration]
+# [calibration.free_flow_travel_time]
+# additive_variables = ["traffic_signals"]
+# additive_interaction_variables = [["urban", "traffic_signals"]]
+# multiplicative_variables = ["edge_type", "speed_limit", "target_in_degree", "target_out_degree", "urban"]
+# multiplicative_interaction_variables = [
+#   [
+#     "edge_type",
+#     "speed_limit",
+#   ],
+#   [
+#     "urban",
+#     "speed_limit",
+#   ],
+#   [
+#     "speed_limit",
+#     "target_in_degree",
+#   ],
+#   [
+#     "speed_limit",
+#     "target_out_degree",
+#   ],
+#   [
+#     "target_in_degree",
+#     "target_out_degree",
+#   ],
+# ]
+
+
+[departure_time]
+[departure_time.linear_schedule]
+preference_file = "../versionned_data/linear_schedule_preferences.csv"
+tstar_type = "arrival_time"
+
+[departure_time_choice]
+model = "ContinuousLogit"
+mu = 1
+
+[mode_classifier]
+external_model = "../versionned_data/mode_estimator-france.joblib"
+# model = "logistic"
+# features = [
+#     # Tour-level variables.
+#     "first_activity_start",
+#     "last_activity_end",
+#     "total_distance",
+#     "has_work_purpose",
+#     "has_education_purpose",
+#     "has_shopping_purpose",
+#     "has_task_purpose",
+#     "has_leisure_purpose",
+#     "has_escort_purpose",
+#     "lowest_urban_type",
+#     "highest_urban_type",
+#     # Household-level variables.
+#     "nb_bicycles",
+#     "nb_driving_licenses",
+#     "car_ratio",
+#     "cars_per_license",
+#     # Person-level variables.
+#     "woman",
+#     "age",
+#     "has_driving_license",
+#     "has_public_transit_subscription",
+# ]
+
+[mode_choice_estimation]
+variables = [
+    "woman",
+    "has_work_purpose",
+    "has_education_purpose",
+    "has_leisure_purpose",
+    "has_shopping_purpose",
+    "age_65_plus",
+    "travel_time",
+    "monetary_cost",
+]
+interaction_variables = []
+reference_mode = "walking"
+shared_car_driver_value_of_time = true
+reference_value_of_time_mode = "car_driver"
+referece_value_of_time = 12.0
+
+[mode_choice_estimation.derived_variables]
+age_65_plus = "age >= 65"
+
+[mode_preferences]
+from_econometrics = true #What does this mean TODO
+
+[mode_availability]
+no_solo_modes_for_joint_tours = true
+
+
+[mode.availablity.walking]
+max_distance = 8000
+
+
+[mode_availability.bicycle]
+# no max distance
+requires_bicycle = false
+maxdistance = 30000
+# TODO, why max_distances?
+
+[mode_availability.car_driver]
+min_age = 18
+requires_car = true # TODO: False in clermont
+requires_driving_license = true # TODO false in Clermont
+
+[mode_availability.car_passenger]
+requires_car = false
+
+[plots]
+# please don’t add the latex keyword, or I will have to run in toolbox, which i don’t want to.
+format = "png"
+
+width = "469.75pt"
+latex = false # I don’t want it True
+# font = "serif" # to change later
+fontsize = 10
+colors = "Set2"
+[plots.mode_colors]
+car_driver = "#0072B2"
+car_driver_with_passengers = "#CC79A7"
+car_passenger = "#D55E00"
+public_transit = "#E69F00"
+walking = "#009E73"
+bicycle = "#56B4E9"
+
+# TODO: are the colors colorblind compatible?
