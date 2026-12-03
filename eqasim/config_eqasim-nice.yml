@@ -1,7 +1,7 @@
 ## Synthetic population pipeline for Nice with METROPOLIS2.
 
 # This is the path to a directory where the pipeline can store temporary data.
-working_directory: cache
+working_directory: /absolute/path/to/repo/data/tmp_eqasim_nice/
 
 run:
   - synthesis.output
@@ -39,9 +39,9 @@ config:
   random_seed: 1234321
 
   # Paths to the input data and where the output should be stored.
-  data_path: my_data/
-  output_path: nice_output/
-  output_prefix: nice_
+  data_path: /absolute/path/to/repo/data/eqasim-inputs/
+  output_path: /absolute/path/to/repo/data/eqasim-outputs-nice/
+  output_prefix: ""
   output_formats:
     - "parquet"
     - "geoparquet"

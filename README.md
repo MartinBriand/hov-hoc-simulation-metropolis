@@ -13,15 +13,21 @@ Then, you must precede all Python commands by a `uv run` (see `uv` documentation
 
 ## Repository structure
 
+Make sure you have the same folder hierarchy, or you will face errors during execution.
+
 - `data/` *(not commited)*
-  - `emc2-2023-toulouse.zip`: household-travel survey **Not open-data. If you don't have access to it, you can use the [national EMP 2019 survey](https://www.statistiques.developpement-durable.gouv.fr/resultats-detailles-de-lenquete-mobilite-des-personnes-de-2019) as a substitute.**
-  - OpenStreetMap data
+  - `eqasim-inputs/`
+    - `emc2_toulouse.zip`: household-travel survey **Not open-data. If you don't have access to it, you can use the [national EMP 2019 survey](https://www.statistiques.developpement-durable.gouv.fr/resultats-detailles-de-lenquete-mobilite-des-personnes-de-2019) as a substitute.**
+    - `emc2_nice.zip`: same for nice
+  - `eqasim-outputs-nice/`: empty before running eqasim
+  - `eqasim-outputs-toulouse/`: empty before running eqasim
+  - `osm/`: OpenStreetMap data
   - `gtfs/`: GTFS feeds of the transit networks of the study area (see [Getting the GTFS feeds](#getting-the-gtfs-feeds))
+  - `tmp*/` folders that will be created during the synthetic population creation process.
 - `docs/`: LaTeX and Typst files
 - `eqasim/`:
-  - `output/`: Generated synthetic population *(not commited)*
-  - `config_eqasim.yml`: Eqasim configuration used to generate the synthetic population
-- `output/`: Output files, excluding the Eqasim and Pymetropolis output.
+  - `config_eqasim-nice.yml`: Eqasim configuration used to generate the synthetic population of nice. (absolute path have to be manually changed by the user before execution)
+  - `config_eqasim-toulouse.yml`: same for toulouse.
 - `pymetropolis/`: Configurations and output directories of the Pymetropolis runs.
 - `python/`: Various Python scripts.
 - `scripts/`: Unix commands to run various processing steps.
@@ -32,6 +38,10 @@ Then, you must precede all Python commands by a `uv run` (see `uv` documentation
 
 Follow the instructions from the [Eqasim-France repository](https://github.com/eqasim-org/eqasim-france).
 The Eqasim configuration used to generate the synthetic population is available at [eqasim/config_eqasim.yml](eqasim/config_eqasim.yml).
+
+Especially, note that eqasim is not a library and need to be executed from its own repository. Consquently the paths in script `scripts/run_eqasim.sh` needs to be adapted by the author to be properly run.
+
+For reproducibility, we used the release `v1.6.0` of eqasim. Before running the `run_eqasim.sh` command, we execute the `download.py` script first. However, there is a bug in this release of eqasim. All along the files of eqasim, the last character "X" of `UU2020_au_01-01-202X` changes. Set it to 6 (`UU2020_au_01-01-2026`) everywhere for the scripts to properly run.
 
 
 ### Getting the OpenStreetMap network

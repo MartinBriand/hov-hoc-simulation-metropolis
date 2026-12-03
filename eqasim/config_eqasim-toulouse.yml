@@ -1,7 +1,7 @@
 ## Synthetic population pipeline for Toulouse with METROPOLIS2.
 
 # This is the path to a directory where the pipeline can store temporary data.
-working_directory: cache
+working_directory: /home/martinbriand/documents/research/hov-hoc-simulation-metropolis/data/tmp_eqasim_toulouse
 
 run:
   - synthesis.output
@@ -38,9 +38,9 @@ config:
   random_seed: 1234321
 
   # Paths to the input data and where the output should be stored.
-  data_path: my_data/
-  output_path: toulouse_output/
-  output_prefix: toulouse_
+  data_path: /home/martinbriand/documents/research/hov-hoc-simulation-metropolis/data/eqasim-inputs/
+  output_path: /home/martinbriand/documents/research/hov-hoc-simulation-metropolis/data/eqasim-outputs-toulouse/
+  output_prefix: ""
   output_formats:
     - "parquet"
     - "geoparquet"
