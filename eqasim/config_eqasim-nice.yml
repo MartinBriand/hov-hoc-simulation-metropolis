@@ -1,7 +1,7 @@
-## Synthetic population pipeline for Toulouse with METROPOLIS2.
+## Synthetic population pipeline for Nice with METROPOLIS2.
 
 # This is the path to a directory where the pipeline can store temporary data.
-working_directory: cache
+working_directory: /absolute/path/to/repo/data/tmp_eqasim_nice/
 
 run:
   - synthesis.output
@@ -11,11 +11,12 @@ config:
   processes: 12
 
   regions: []
-  # Départements of Toulouse' Aire d'attraction.
-  departments: ["09", "11", "31", "32", "81", "82"]
+  # Alpes-Maritimes
+  departments: ["06"]
 
   hts: mobisurvstd
-  # Keep only households in the requested départements.
+  # Keep only households in the requested départements
+  # (the survey is slightly larger than Alpes-Maritimes.
   filter_hts: true
   use_urban_type: true
   # Exclude SIRET with no employee.
@@ -38,15 +39,15 @@ config:
   random_seed: 1234321
 
   # Paths to the input data and where the output should be stored.
-  data_path: my_data/
-  output_path: toulouse_output/
-  output_prefix: toulouse_
+  data_path: /absolute/path/to/repo/data/eqasim-inputs/
+  output_path: /absolute/path/to/repo/data/eqasim-outputs-nice/
+  output_prefix: ""
   output_formats:
     - "parquet"
     - "geoparquet"
 
   # Specific data path.
-  bdtopo_path: bdtopo_toulouse
-  ban_path: ban_toulouse
+  bdtopo_path: bdtopo_nice
+  ban_path: ban_nice
   mobisurvstd:
-    path: emc2_toulouse.zip
+    path: emc2_nice.zip
