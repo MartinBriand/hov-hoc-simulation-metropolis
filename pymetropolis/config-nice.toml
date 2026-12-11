@@ -6,7 +6,7 @@ random_seed = 123454321
 
 main_directory = "../data/output_pymetropolis/nice/"
 crs = "EPSG:2154"
-osm_file = "../data/osm/provence-alpes-cote-d-azur-261111.osm.pbf"
+osm_file = "../data/osm/provence-alpes-cote-d-azur-260101.osm.pbf"
 
 main_population = true # Population is not defined in other files but in this file
 simulation_ratio = 1.0 # this is the overall ratio of population for each car
@@ -43,7 +43,7 @@ od_method = "distance_matching"
 max_od_distance_error = 200
 nb_od_pair_draws = 100
 [survey.nemobi]
-path = "data/emc2/emc2-2023-nice.zip"
+path = "../data/eqasim-inputs/emc2_nice.zip"
 
 [osm_urban_areas] # to classify road edges as urban or not (has consequence on guessing unknown speed limits)
 urban_landuse = [
@@ -260,7 +260,7 @@ headway = 8.0
 
 # Synthetic population and demand parameters.
 [synthetic_population]
-eqasim_output = "data/eqasim-nice/output/"
+eqasim_output = "../data/eqasim-outputs-nice/"
 fraction = 1.0 # this is the ratio of the synthetic population being simulated. If the synthetic population is already a downscaling of the real population, then the overall ratio must be lower.
 
 

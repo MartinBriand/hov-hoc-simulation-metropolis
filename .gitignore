@@ -4,3 +4,4 @@ pymetropolis/output-*/
 eqasim/output-*/
 docs/**/*.pdf
 python/__pycache__/
+execs/

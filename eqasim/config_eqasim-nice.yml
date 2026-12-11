@@ -41,7 +41,7 @@ config:
   # Paths to the input data and where the output should be stored.
   data_path: /absolute/path/to/repo/data/eqasim-inputs/
   output_path: /absolute/path/to/repo/data/eqasim-outputs-nice/
-  output_prefix: ""
+  output_prefix: "nice_"
   output_formats:
     - "parquet"
     - "geoparquet"
