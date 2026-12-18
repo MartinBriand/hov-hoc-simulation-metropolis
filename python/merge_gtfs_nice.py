@@ -59,8 +59,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_INPUT_DIR = REPO_ROOT / "data" / "gtfs"
-DEFAULT_OUTPUT = DEFAULT_INPUT_DIR / "merge_output" / "nice_area.zip"
+DEFAULT_INPUT_DIR = REPO_ROOT / "data" / "gtfs-inputs"
+DEFAULT_OUTPUT = DEFAULT_INPUT_DIR / ".." / "otp" / "nice" / "nice_merged_gtfs.zip"
 
 # Merged GTFS tables (standard files only; anything else is dropped).
 MERGED_TABLES = [

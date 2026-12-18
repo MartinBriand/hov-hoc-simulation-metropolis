@@ -6,7 +6,7 @@ random_seed = 123454321
 
 main_directory = "../data/output_pymetropolis/nice/"
 crs = "EPSG:2154"
-osm_file = "../data/osm/provence-alpes-cote-d-azur-260101.osm.pbf"
+osm_file = "../data/otp/nice/provence-alpes-cote-d-azur-260101.osm.pbf"
 
 main_population = true # Population is not defined in other files but in this file
 simulation_ratio = 1.0 # this is the overall ratio of population for each car
@@ -292,7 +292,7 @@ with_snap = true
 
 [gtfs]
 date = 2026-12-08
-files = ["../data/gtfs/merge_output/nice_area.zip"]
+files = ["../data/otp/nice/nice_merged_gtfs.zip"]
 
 [opentripplanner]
 url = "http://127.0.0.1:8080/otp/gtfs/v1" # how is it possible to have 0.0.0.0 as in clermont-ferrand? TODO

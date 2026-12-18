@@ -1,7 +1,7 @@
 ## Synthetic population pipeline for Toulouse with METROPOLIS2.
 
 # This is the path to a directory where the pipeline can store temporary data.
-working_directory: /absolute/path/to/repo/data/tmp_eqasim_toulouse
+working_directory: /var/home/martinbriand/Documents/work/research/hov_hoc_simulation/repo/data/tmp_eqasim_toulouse
 
 run:
   - synthesis.output
@@ -38,8 +38,8 @@ config:
   random_seed: 1234321
 
   # Paths to the input data and where the output should be stored.
-  data_path: /absolute/path/to/repo/data/eqasim-inputs/
-  output_path: /absolute/path/to/repo/data/eqasim-outputs-toulouse/
+  data_path: /var/home/martinbriand/Documents/work/research/hov_hoc_simulation/repo/data/eqasim-inputs/
+  output_path: /var/home/martinbriand/Documents/work/research/hov_hoc_simulation/repo/data/eqasim-outputs-toulouse/
   output_prefix: "toulouse_"
   output_formats:
     - "parquet"
